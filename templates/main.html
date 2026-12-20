@@ -1,67 +1,61 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+    <meta name="theme-color" content="#ffffff">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-
     <title>Твой лучший друг</title>
 </head>
 <body>
-
     <header class="page-header">
-        <div class="logo">✦</div>
-        <h1>твой лучший друг</h1>
-        <p>Всегда рядом, когда нужен ❤️</p>
+        <a class="brand" href="/" aria-label="На главную">
+            <span class="brand-mark">✳</span>
+            <span class="brand-name">приятный собеседник</span>
+        </a>
+        <div class="page-caption">Личное пространство для общения</div>
     </header>
 
     <main class="chat-container">
-
         <div class="chat-header">
-            <div class="bot-avatar">✦</div>
-
+            <div class="bot-avatar">✳</div>
             <div class="bot-info">
-                <h2>Твой друг</h2>
-                <span><span class="online-dot"></span> В сети</span>
+                <h1>Твой лучший друг</h1>
+                <span><span class="online-dot"></span> Готов к общению</span>
             </div>
-
-            <div class="header-decoration">AI</div>
+            <div class="header-decoration">AI ASSISTANT</div>
         </div>
 
-        <div id="messages" class="messages">
+        <section id="messages" class="messages" aria-live="polite" aria-label="История сообщений">
+            <div class="welcome-block">
+                <div class="welcome-icon">✳</div>
+                <h2>Привет! Рад тебя видеть.</h2>
+                <p>О чём поговорим сегодня?</p>
+            </div>
             <div class="message-row bot-row">
-                <div class="small-avatar">✦</div>
-                <p class="chat">
-                    Привет! 👋 Рад тебя видеть! 
-                    Как прошёл твой день?
-                </p>
+                <div class="small-avatar">✳</div>
+                <p class="chat">Я здесь, чтобы выслушать, поддержать или помочь разобраться с любым вопросом.</p>
             </div>
-        </div>
+        </section>
 
         <form id="chat-form" class="chat-form">
             <input
                 type="text"
                 id="text"
                 name="text"
-                placeholder="Напиши что-нибудь..."
+                placeholder="Напиши сообщение..."
                 autocomplete="off"
+                aria-label="Твоё сообщение"
                 required
             >
-
-            <button type="submit" aria-label="Отправить сообщение">
-                ↑
-            </button>
+            <button type="submit" aria-label="Отправить сообщение">↑</button>
         </form>
-
-        <div class="chat-footer">
-            Твой личный AI-друг ✨
-        </div>
-
+        <div class="chat-footer">AI может ошибаться. Важную информацию лучше перепроверять.</div>
     </main>
 
     <script src="{{ url_for('static', filename='script.js') }}"></script>
-
 </body>
 </html>
