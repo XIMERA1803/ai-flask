@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <title>Твой лучший друг</title>
+</head>
+<body>
+
+    <header class="page-header">
+        <div class="logo">✦</div>
+        <h1>твой лучший друг</h1>
+        <p>Всегда рядом, когда нужен ❤️</p>
+    </header>
+
+    <main class="chat-container">
+
+        <div class="chat-header">
+            <div class="bot-avatar">✦</div>
+
+            <div class="bot-info">
+                <h2>Твой друг</h2>
+                <span><span class="online-dot"></span> В сети</span>
+            </div>
+
+            <div class="header-decoration">AI</div>
+        </div>
+
+        <div id="messages" class="messages">
+            <div class="message-row bot-row">
+                <div class="small-avatar">✦</div>
+                <p class="chat">
+                    Привет! 👋 Рад тебя видеть! 
+                    Как прошёл твой день?
+                </p>
+            </div>
+        </div>
+
+        <form id="chat-form" class="chat-form">
+            <input
+                type="text"
+                id="text"
+                name="text"
+                placeholder="Напиши что-нибудь..."
+                autocomplete="off"
+                required
+            >
+
+            <button type="submit" aria-label="Отправить сообщение">
+                ↑
+            </button>
+        </form>
+
+        <div class="chat-footer">
+            Твой личный AI-друг ✨
+        </div>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
