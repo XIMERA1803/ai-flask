@@ -16,6 +16,36 @@ let sourceNode = null;
 let processorNode = null;
 let pcmBuffer = [];
 let recognizedText = "";
+let voiceBaseText = "";
+let voiceCommittedText = "";
+let voiceCurrentText = "";
+let voiceSessionStarted = false;
+
+function appendSpeech(base, next) {
+    const a = String(base || "").trim();
+    const b = String(next || "").trim();
+    if (!b) return a;
+    if (!a) return b;
+    if (b === a || a.endsWith(b)) return a;
+    if (b.startsWith(a)) return b;
+    return a + " " + b;
+}
+
+function getCurrentUtterance(text) {
+    const value = String(text || "").trim();
+    const committed = voiceCommittedText.trim();
+    if (committed && value.startsWith(committed)) {
+        return value.slice(committed.length).trim();
+    }
+    return value;
+}
+
+function renderVoiceText() {
+    input.value = [voiceBaseText, voiceCommittedText, voiceCurrentText]
+        .map(part => String(part || "").trim())
+        .filter(Boolean)
+        .join(" ");
+}
 
 function addMessage(text, type) {
     const p = document.createElement("p");
@@ -90,14 +120,20 @@ function handleASRMessage(event) {
 
     if (data.type === "partial" || data.type === "final" || data.end_of_utt) {
         const text = String(data.text || data.e2e || "").trim();
-        if (text) {
-            recognizedText = text;
-            input.value = text;
-        }
-    }
 
-    if (data.type === "final" || data.end_of_utt) {
-        input.focus();
+        if (data.type === "final" || data.end_of_utt) {
+            const finalUtterance = getCurrentUtterance(text) || voiceCurrentText;
+            if (finalUtterance) {
+                voiceCommittedText = appendSpeech(voiceCommittedText, finalUtterance);
+            }
+            voiceCurrentText = "";
+            recognizedText = voiceCommittedText;
+            renderVoiceText();
+            input.focus();
+        } else if (text) {
+            voiceCurrentText = getCurrentUtterance(text);
+            renderVoiceText();
+        }
     }
 }
 
@@ -161,7 +197,10 @@ async function startRecording() {
     processorNode.connect(audioContext.destination);
 
     pcmBuffer = [];
-    recognizedText = "";
+    if (!voiceSessionStarted) {
+        voiceBaseText = input.value.trim();
+        voiceSessionStarted = true;
+    }
     setMicState(true, "Остановить запись");
 }
 
@@ -225,6 +264,11 @@ form.addEventListener("submit", async (e) => {
 
     addMessage(text, "user");
     input.value = "";
+    voiceBaseText = "";
+    voiceCommittedText = "";
+    voiceCurrentText = "";
+    recognizedText = "";
+    voiceSessionStarted = false;
     setLoading(true);
 
     const pending = addMessage("Печатает...", "chat");
