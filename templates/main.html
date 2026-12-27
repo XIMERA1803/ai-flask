@@ -51,9 +51,10 @@
                 aria-label="Твоё сообщение"
                 required
             >
-            <button type="submit" aria-label="Отправить сообщение">↑</button>
+            <button type="button" id="mic-button" class="mic-button" aria-label="Начать голосовой ввод" title="Начать голосовой ввод">🎙</button>
+            <button type="submit" id="send-button" aria-label="Отправить сообщение">↑</button>
         </form>
-        <div class="chat-footer">AI может ошибаться. Важную информацию лучше перепроверять.</div>
+        <div class="chat-footer">Голосовой ввод работает через локальный GigaAM. AI может ошибаться.</div>
     </main>
 
     <script src="{{ url_for('static', filename='script.js') }}"></script>
